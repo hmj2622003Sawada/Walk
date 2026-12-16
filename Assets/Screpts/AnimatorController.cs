@@ -12,6 +12,7 @@ public class AnimatorController : MonoBehaviour
 	public float moveSpeed = 5.0f;
 	private CharacterController controller;
 	bool walkflag = false; // 歩いているか
+	Vector3 currentPos;
 
 	// カメラ
 	[Tooltip("MaineCamera")]
@@ -54,6 +55,8 @@ public class AnimatorController : MonoBehaviour
 			Quaternion targetRotation = Quaternion.LookRotation(cameraForward);
 			transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
 		}
+
+
 
 		// アニメーション
 		// 移動
